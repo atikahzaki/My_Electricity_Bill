@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- DETAIL CARD -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="80dp"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="@color/white">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Month -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Month"
+                    android:textStyle="bold"
+                    android:textColor="@color/primaryColor"
+                    android:paddingBottom="4dp"/>
+
+                <Spinner
+                    android:id="@+id/spinnerDetailMonth"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:enabled="false"
+                    android:background="@color/background"/>
+
+                <View android:layout_width="match_parent" android:layout_height="12dp"/>
+
+                <!-- Units -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Units Used (kWh)"
+                    android:textStyle="bold"
+                    android:textColor="@color/primaryColor"
+                    android:paddingBottom="4dp"/>
+
+                <EditText
+                    android:id="@+id/etDetailUnits"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:inputType="numberDecimal"
+                    android:enabled="false"
+                    android:background="@color/background"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"/>
+
+                <View android:layout_width="match_parent" android:layout_height="12dp"/>
+
+                <!-- Rebate -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Rebate (%)"
+                    android:textStyle="bold"
+                    android:textColor="@color/primaryColor"
+                    android:paddingBottom="4dp"/>
+
+                <EditText
+                    android:id="@+id/etDetailRebate"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:inputType="numberDecimal"
+                    android:enabled="false"
+                    android:background="@color/background"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"/>
+
+                <View android:layout_width="match_parent" android:layout_height="12dp"/>
+
+                <!-- Total Charges -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Total Charges"
+                    android:textStyle="bold"
+                    android:textColor="@color/primaryColor"
+                    android:paddingBottom="4dp"/>
+
+                <TextView
+                    android:id="@+id/tvDetailTotal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="RM 0.00"
+                    android:textSize="15sp"
+                    android:textColor="@color/textDark"
+                    android:paddingBottom="8dp"/>
+
+                <!-- Final Cost -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Final Cost (after rebate)"
+                    android:textStyle="bold"
+                    android:textColor="@color/primaryColor"
+                    android:paddingBottom="4dp"/>
+
+                <TextView
+                    android:id="@+id/tvDetailFinal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="RM 0.00"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/primaryColor"/>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- EDIT BUTTON -->
+        <Button
+            android:id="@+id/btnEdit"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="EDIT"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="@color/accent"
+            android:textColor="@color/textDark"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- SAVE CHANGES BUTTON (hidden until edit mode) -->
+        <Button
+            android:id="@+id/btnSaveChanges"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="SAVE CHANGES"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="@color/success"
+            android:textColor="@color/white"
+            android:visibility="gone"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- DELETE BUTTON -->
+        <Button
+            android:id="@+id/btnDelete"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="DELETE"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="@color/danger"
+            android:textColor="@color/white"/>
+
+    </LinearLayout>
+</ScrollView>

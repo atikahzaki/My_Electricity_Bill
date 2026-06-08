@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+
+
+        <!-- TARIFF INFO NOTICE -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="80dp"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="@color/accent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Current Tariff Rates"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/textDark"
+                    android:paddingBottom="4dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1 - 200 kWh: 21.8 sen/kWh"
+                    android:textSize="12sp"
+                    android:textColor="@color/textDark"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="201 - 300 kWh: 33.4 sen/kWh"
+                    android:textSize="12sp"
+                    android:textColor="@color/textDark"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="301 - 600 kWh: 51.6 sen/kWh"
+                    android:textSize="12sp"
+                    android:textColor="@color/textDark"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="601 - 1000 kWh: 54.6 sen/kWh"
+                    android:textSize="12sp"
+                    android:textColor="@color/textDark"/>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- INPUT CARD -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="@color/white">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Month -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Month"
+                    android:textStyle="bold"
+                    android:textColor="@color/primaryColor"
+                    android:paddingBottom="4dp"/>
+
+                <Spinner
+                    android:id="@+id/spinnerMonth"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="@color/background"/>
+
+                <View android:layout_width="match_parent" android:layout_height="12dp"/>
+
+                <!-- Units -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Units Used (kWh)"
+                    android:textStyle="bold"
+                    android:textColor="@color/primaryColor"
+                    android:paddingBottom="4dp"/>
+
+                <EditText
+                    android:id="@+id/etUnits"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint="Enter units (1 - 1000)"
+                    android:inputType="numberDecimal"
+                    android:background="@color/background"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Tip: Average household uses 250 - 400 kWh per month"
+                    android:textSize="12sp"
+                    android:textColor="@color/textGray"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="8dp"/>
+
+                <View android:layout_width="match_parent" android:layout_height="4dp"/>
+
+                <!-- Rebate -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Rebate (%)"
+                    android:textStyle="bold"
+                    android:textColor="@color/primaryColor"
+                    android:paddingBottom="4dp"/>
+
+                <TextView
+                    android:id="@+id/tvRebateValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="0.00%"
+                    android:textSize="14sp"
+                    android:textColor="@color/primaryColor"
+                    android:gravity="center"
+                    android:paddingBottom="4dp"/>
+
+                <SeekBar
+                    android:id="@+id/seekBarRebate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:max="500"
+                    android:progress="0"/>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- CALCULATE BUTTON -->
+        <Button
+            android:id="@+id/btnCalculate"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="CALCULATE"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="@color/accent"
+            android:textColor="@color/textDark"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- CLEAR BUTTON -->
+        <Button
+            android:id="@+id/btnClear"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="CLEAR"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="@color/textGray"
+            android:textColor="@color/white"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- RESULT CARD -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="@color/primaryColor">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Calculation Result"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/accent"
+                    android:paddingBottom="8dp"/>
+
+                <TextView
+                    android:id="@+id/tvTotalCharges"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Total Charges: RM 0.00"
+                    android:textSize="15sp"
+                    android:textColor="@color/white"
+                    android:paddingBottom="4dp"/>
+
+                <TextView
+                    android:id="@+id/tvFinalCost"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Final Cost (after rebate): RM 0.00"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/accent"/>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- SAVE BUTTON -->
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="SAVE RECORD"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="@color/success"
+            android:textColor="@color/white"
+            android:visibility="gone"
+            android:layout_marginBottom="12dp"/>
+
+    </LinearLayout>
+</ScrollView>
